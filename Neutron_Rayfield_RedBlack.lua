@@ -490,41 +490,41 @@ local RayfieldLibrary = {
 			TextColor = Color3.fromRGB(245, 245, 245),
 
 			Background = Color3.fromRGB(10, 10, 12),
-			Topbar = Color3.fromRGB(28, 8, 10),
+			Topbar = Color3.fromRGB(34, 10, 38),
 			Shadow = Color3.fromRGB(0, 0, 0),
 
 			NotificationBackground = Color3.fromRGB(18, 12, 14),
-			NotificationActionsBackground = Color3.fromRGB(55, 18, 22),
+			NotificationActionsBackground = Color3.fromRGB(62, 24, 72),
 
 			TabBackground = Color3.fromRGB(25, 20, 22),
-			TabStroke = Color3.fromRGB(105, 20, 28),
-			TabBackgroundSelected = Color3.fromRGB(175, 20, 32),
+			TabStroke = Color3.fromRGB(118, 35, 125),
+			TabBackgroundSelected = Color3.fromRGB(150, 35, 105),
 			TabTextColor = Color3.fromRGB(225, 225, 225),
 			SelectedTabTextColor = Color3.fromRGB(255, 255, 255),
 
 			ElementBackground = Color3.fromRGB(20, 18, 20),
-			ElementBackgroundHover = Color3.fromRGB(38, 18, 22),
+			ElementBackgroundHover = Color3.fromRGB(48, 24, 55),
 			SecondaryElementBackground = Color3.fromRGB(14, 14, 16),
-			ElementStroke = Color3.fromRGB(105, 20, 28),
-			SecondaryElementStroke = Color3.fromRGB(65, 18, 24),
+			ElementStroke = Color3.fromRGB(118, 35, 125),
+			SecondaryElementStroke = Color3.fromRGB(72, 28, 82),
 
-			SliderBackground = Color3.fromRGB(65, 18, 24),
-			SliderProgress = Color3.fromRGB(190, 20, 38),
-			SliderStroke = Color3.fromRGB(235, 35, 52),
+			SliderBackground = Color3.fromRGB(72, 28, 82),
+			SliderProgress = Color3.fromRGB(190, 35, 105),
+			SliderStroke = Color3.fromRGB(205, 75, 175),
 
 			ToggleBackground = Color3.fromRGB(28, 20, 22),
-			ToggleEnabled = Color3.fromRGB(190, 20, 38),
+			ToggleEnabled = Color3.fromRGB(190, 35, 105),
 			ToggleDisabled = Color3.fromRGB(75, 75, 78),
-			ToggleEnabledStroke = Color3.fromRGB(235, 35, 52),
+			ToggleEnabledStroke = Color3.fromRGB(205, 75, 175),
 			ToggleDisabledStroke = Color3.fromRGB(110, 110, 115),
-			ToggleEnabledOuterStroke = Color3.fromRGB(120, 18, 28),
+			ToggleEnabledOuterStroke = Color3.fromRGB(110, 35, 105),
 			ToggleDisabledOuterStroke = Color3.fromRGB(55, 55, 60),
 
-			DropdownSelected = Color3.fromRGB(42, 15, 20),
+			DropdownSelected = Color3.fromRGB(48, 20, 52),
 			DropdownUnselected = Color3.fromRGB(20, 16, 18),
 
 			InputBackground = Color3.fromRGB(18, 16, 18),
-			InputStroke = Color3.fromRGB(115, 24, 34),
+			InputStroke = Color3.fromRGB(125, 45, 130),
 			PlaceholderColor = Color3.fromRGB(165, 155, 158)
 		},
 		Ocean = {
@@ -1142,9 +1142,9 @@ local function ChangeTheme(Theme)
 		gradient.Rotation = rotation or 0
 	end
 	applyGradient(Rayfield.Main, "NeutronBackgroundGradient",
-		Color3.fromRGB(9, 9, 11), Color3.fromRGB(42, 8, 14), 35)
+		Color3.fromRGB(12, 8, 16), Color3.fromRGB(58, 12, 58), 35)
 	applyGradient(Rayfield.Main.Topbar, "NeutronTopbarGradient",
-		Color3.fromRGB(48, 8, 14), Color3.fromRGB(14, 10, 12), 0)
+		Color3.fromRGB(68, 12, 55), Color3.fromRGB(18, 10, 24), 0)
 	Rayfield.Main.Topbar.BackgroundColor3 = SelectedTheme.Topbar
 	Rayfield.Main.Topbar.CornerRepair.BackgroundColor3 = SelectedTheme.Topbar
 	Rayfield.Main.Shadow.Image.ImageColor3 = SelectedTheme.Shadow
@@ -1972,16 +1972,14 @@ function RayfieldLibrary:CreateWindow(Settings)
 	LoadingFrame.Title.TextTransparency = 1
 	LoadingFrame.Subtitle.TextTransparency = 1
 
-	if Settings.ShowText then
-		MPrompt.Title.Text = 'Show '..Settings.ShowText
-	end
+	MPrompt.Title.Text = 'Show '..tostring(Settings.ShowText or 'Neutron')
 
 	LoadingFrame.Version.TextTransparency = 1
-	LoadingFrame.Title.Text = Settings.LoadingTitle or "Rayfield"
+	LoadingFrame.Title.Text = Settings.LoadingTitle or "Neutron"
 	LoadingFrame.Subtitle.Text = Settings.LoadingSubtitle or "Interface Suite"
 
 	if Settings.LoadingTitle ~= "Rayfield Interface Suite" then
-		LoadingFrame.Version.Text = "Rayfield UI"
+		LoadingFrame.Version.Text = "Neutron UI"
 	end
 
 	if Settings.Icon and Settings.Icon ~= 0 and Topbar:FindFirstChild('Icon') then
