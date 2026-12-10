@@ -869,7 +869,7 @@ local RayfieldLibrary = {
 
 -- Interface Management
 
-local RayfieldAssetId = customAssetId or 108980980552523 -- Neutron custom interface asset
+local RayfieldAssetId = customAssetId or 10804731440 -- Original Rayfield interface model; keep this separate from the minimize icon
 local Rayfield = useStudio and script.Parent:FindFirstChild('Rayfield') or game:GetObjects("rbxassetid://"..RayfieldAssetId)[1]
 local buildAttempts = 0
 local correctBuild = false
@@ -1773,7 +1773,7 @@ end
 local function Minimise()
 	siaCall("window", "minimise")
 	Debounce = true
-	Topbar.ChangeSize.Image = customAssets[tostring(11036884234)]
+	Topbar.ChangeSize.Image = "rbxassetid://108980980552523" -- Neutron minimize icon
 
 	Topbar.UIStroke.Color = SelectedTheme.ElementStroke
 
